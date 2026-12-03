@@ -1,0 +1,247 @@
+/* =========================================
+   COSMOS · 우주과학 홈페이지 스타일
+   기준 문서: 스타일.md
+   ========================================= */
+
+/* ---------- 기본 ---------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #000;
+  --panel: #0d0d12;
+  --line: #1f1f2a;
+  --text: #e8e8ee;
+  --muted: #8a8a99;
+  --accent: #8ab4ff;
+  --correct: #4ade80;
+  --wrong: #f87171;
+}
+
+body {
+  font-family: "Malgun Gothic", "맑은 고딕", sans-serif;
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--bg);
+  min-height: 100vh;
+}
+
+/* ---------- 별 배경 ---------- */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, #fff, transparent),
+    radial-gradient(1px 1px at 80px 120px, #ccd, transparent),
+    radial-gradient(1.5px 1.5px at 150px 60px, #fff, transparent),
+    radial-gradient(1px 1px at 220px 180px, #aab, transparent),
+    radial-gradient(1px 1px at 300px 90px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 360px 220px, #dde, transparent);
+  background-size: 400px 260px;
+  opacity: 0.6;
+  animation: twinkle 6s ease-in-out infinite alternate;
+}
+@keyframes twinkle { from { opacity: 0.35; } to { opacity: 0.75; } }
+
+/* ---------- 헤더 ---------- */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 32px;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--line);
+}
+.logo {
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: var(--text);
+  text-decoration: none;
+}
+.logo span { color: var(--accent); }
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  margin-left: 24px;
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+nav a:hover { color: #fff; }
+nav a.active { color: #fff; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+
+/* ---------- 히어로 ---------- */
+.hero {
+  text-align: center;
+  padding: 100px 20px 80px;
+  background: radial-gradient(ellipse at center, #14142a 0%, #000 70%);
+  border-bottom: 1px solid var(--line);
+}
+.hero h1 {
+  font-size: 2.6rem;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+.hero p { color: var(--muted); }
+
+/* ---------- 본문 + 사이드바 레이아웃 ---------- */
+.layout {
+  max-width: 1200px;
+  margin: 48px auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 32px;
+  align-items: start;
+}
+
+/* 사이드바 없는 페이지: 본문 한 칸 */
+.layout.no-sidebar {
+  grid-template-columns: 1fr;
+  max-width: 960px;
+}
+
+/* ---------- 경로 표시 (홈 › 페이지) ---------- */
+.breadcrumb {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+.breadcrumb a { color: var(--muted); text-decoration: none; }
+.breadcrumb a:hover { color: #fff; }
+
+/* ---------- 본문 ---------- */
+main section { margin-bottom: 40px; scroll-margin-top: 80px; }
+main h2 {
+  font-size: 1.4rem;
+  margin-bottom: 16px;
+  padding-left: 12px;
+  border-left: 3px solid var(--accent);
+}
+
+/* 주제 카드 */
+.topics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.topic {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 22px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.topic:hover { border-color: #3a3a55; transform: translateY(-3px); }
+.topic .icon { font-size: 1.8rem; margin-bottom: 8px; }
+.topic h3 { font-size: 1.1rem; margin-bottom: 6px; }
+.topic p { color: var(--muted); font-size: 0.92rem; }
+
+/* 본문 그리드 레이아웃: 2열(2×2) / 1열(가로 전체) */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+.grid-1 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+/* 다른 페이지로 가는 링크 */
+.more {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.92rem;
+  transition: opacity 0.2s;
+}
+.more:hover { opacity: 0.75; }
+
+/* ---------- 사이드바: 문제 카드 ---------- */
+aside {
+  position: sticky;
+  top: 88px;
+  max-height: calc(100vh - 110px);
+  overflow-y: auto;
+  padding-right: 4px;
+}
+aside h2 {
+  font-size: 1.1rem;
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.score { font-size: 0.85rem; color: var(--accent); font-weight: 400; }
+
+.quiz {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 14px;
+}
+.quiz .num {
+  font-size: 0.75rem;
+  color: var(--accent);
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+.quiz .q { font-size: 0.95rem; margin-bottom: 12px; }
+.quiz button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: #000;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin-bottom: 6px;
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.quiz button:hover:not(:disabled) { border-color: var(--accent); }
+.quiz button:disabled { cursor: default; }
+.quiz button.correct { border-color: var(--correct); color: var(--correct); }
+.quiz button.wrong { border-color: var(--wrong); color: var(--wrong); }
+.quiz .explain {
+  display: none;
+  font-size: 0.83rem;
+  color: var(--muted);
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+}
+.quiz.done .explain { display: block; }
+
+/* ---------- 푸터 ---------- */
+footer {
+  text-align: center;
+  padding: 28px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- 반응형: 860px 이하 ---------- */
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+  aside { position: static; max-height: none; overflow: visible; }
+  nav { display: none; }
+}
+
+/* ---------- 반응형: 560px 이하 ---------- */
+@media (max-width: 560px) {
+  .grid-2 { grid-template-columns: 1fr; }
+}

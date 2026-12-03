@@ -1,0 +1,367 @@
+/* =========================================
+   시험지 페이지(exam.html) 전용 스타일
+   공통 스타일은 style.css에 있습니다. 이 파일은 그 다음에 불러옵니다.
+   ========================================= */
+
+.hero.compact { padding: 44px 20px 36px; }
+.hero.compact h1 { font-size: 2.1rem; margin-bottom: 6px; }
+
+.exam-layout { grid-template-columns: 1fr 300px; margin-top: 28px; }
+
+/* ---------- 영역 탭 ---------- */
+.exam-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 18px;
+  padding: 5px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.exam-tabs button {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 6px;
+  background: transparent;
+  color: var(--muted);
+  border: none;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s;
+}
+.exam-tabs button small { font-size: 0.72rem; color: #5d5d6b; }
+.exam-tabs button:hover { color: #fff; }
+.exam-tabs button.active {
+  color: #fff;
+  background: #1a1a2e;
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+.exam-tabs button.active small { color: var(--accent); }
+
+/* ---------- 시험지 ---------- */
+.paper {
+  position: relative;
+  background: #0a0a10;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 34px 38px 26px;
+  box-shadow: 0 0 60px rgba(138, 180, 255, 0.05);
+}
+.paper-head {
+  position: relative;
+  text-align: center;
+  padding-bottom: 18px;
+  border-bottom: 3px double #3a3a55;
+}
+.paper-year { font-size: 0.82rem; color: var(--muted); letter-spacing: 2px; }
+.paper-title {
+  font-size: 1.9rem;
+  letter-spacing: 6px;
+  margin: 4px 0 14px;
+  padding: 0;
+  border: none;
+}
+.paper-meta { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.paper-field {
+  display: flex;
+  align-items: center;
+  border: 1px solid #2c2c40;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  overflow: hidden;
+}
+.paper-field span {
+  padding: 4px 10px;
+  background: #15151f;
+  color: var(--muted);
+  border-right: 1px solid #2c2c40;
+}
+.paper-field b { padding: 4px 12px; font-weight: 400; }
+.paper-field input {
+  width: 110px;
+  padding: 4px 10px;
+  background: transparent;
+  color: var(--text);
+  border: none;
+  font: inherit;
+  outline: none;
+}
+.paper-field input:focus { background: #11111a; }
+
+.paper-guide { margin: 14px 0 6px; font-size: 0.82rem; color: var(--muted); }
+
+/* 문항: 시험지처럼 2단 */
+.paper-questions {
+  list-style: none;
+  columns: 2;
+  column-gap: 40px;
+  column-rule: 1px solid var(--line);
+  padding-top: 8px;
+}
+.pq {
+  break-inside: avoid;
+  padding: 14px 4px 16px;
+  border-radius: 8px;
+  transition: background 0.3s;
+}
+.pq.flash { animation: pqFlash 1.2s ease; }
+@keyframes pqFlash { 0%, 40% { background: rgba(138, 180, 255, 0.12); } 100% { background: transparent; } }
+
+.pq-head { position: relative; display: flex; gap: 8px; margin-bottom: 8px; }
+.pq-num {
+  flex: none;
+  font-weight: 700;
+  color: var(--accent);
+  min-width: 1.4em;
+}
+.pq-num::after { content: "."; }
+.pq-q { font-size: 0.95rem; }
+
+.pq-opts { display: grid; gap: 4px; padding-left: 1.6em; }
+.pq-opt {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  width: 100%;
+  padding: 4px 8px;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 0.9rem;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+.pq-opt .mark { color: var(--muted); }
+.pq-opt:hover:not(:disabled) { border-color: #2c3a5c; }
+.pq-opt:disabled { cursor: default; }
+.pq-opt.selected { background: #141a2c; border-color: var(--accent); }
+.pq-opt.selected .mark { color: var(--accent); font-weight: 700; }
+
+/* ---------- 채점 표시 ---------- */
+.pq-grade {
+  position: absolute;
+  left: -14px;
+  top: -10px;
+  width: 44px;
+  height: 44px;
+  pointer-events: none;
+}
+.pq.ok .pq-grade { border: 3px solid var(--wrong); border-radius: 50%; opacity: 0.85; }
+.pq.x .pq-grade::before,
+.pq.x .pq-grade::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 4px;
+  width: 3px;
+  height: 40px;
+  background: var(--wrong);
+  opacity: 0.85;
+  transform: rotate(35deg);
+}
+.pq.x .pq-grade::after { display: none; }
+
+.graded .pq-opt.answer { border-color: var(--correct); color: var(--correct); }
+.graded .pq-opt.answer .mark { color: var(--correct); }
+.graded .pq-opt.mine-wrong { border-color: var(--wrong); color: var(--wrong); background: transparent; }
+.graded .pq-opt.mine-wrong .txt { text-decoration: line-through; }
+
+.pq-note {
+  margin: 10px 0 0 1.6em;
+  padding: 10px 12px;
+  background: #101018;
+  border-left: 2px solid var(--line);
+  border-radius: 0 6px 6px 0;
+  font-size: 0.83rem;
+  color: var(--muted);
+}
+.pq.x .pq-note { border-left-color: var(--wrong); }
+.pq.ok .pq-note { border-left-color: var(--correct); }
+.pq-note .row { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-bottom: 6px; }
+.pq-note .label {
+  font-size: 0.72rem;
+  padding: 0 6px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.pq-note .val.mine { color: var(--wrong); margin-right: 8px; }
+.pq-note .val.right { color: var(--correct); }
+.pq-note p + p, .pq-note .row + p { margin-top: 4px; }
+.pq-note b { color: var(--text); font-weight: 700; }
+.pq-note .why b { color: var(--wrong); }
+
+/* 점수 도장 */
+.paper-stamp {
+  position: absolute;
+  right: -6px;
+  top: -14px;
+  width: 128px;
+  height: 128px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--wrong);
+  border-radius: 50%;
+  color: var(--wrong);
+  transform: rotate(-12deg);
+  animation: stampIn 0.45s cubic-bezier(.2, 1.6, .4, 1);
+  background: rgba(10, 10, 16, 0.85);
+}
+.paper-stamp[hidden] { display: none; }
+.paper-stamp.pass { border-color: var(--correct); color: var(--correct); }
+.paper-stamp strong { font-size: 2.4rem; line-height: 1; }
+.paper-stamp .unit { font-size: 0.8rem; margin-top: -2px; }
+.paper-stamp .verdict { font-weight: 700; letter-spacing: 3px; }
+.paper-stamp .meta { font-size: 0.66rem; opacity: 0.8; }
+@keyframes stampIn {
+  from { opacity: 0; transform: rotate(-12deg) scale(1.8); }
+  to { opacity: 1; transform: rotate(-12deg) scale(1); }
+}
+
+.paper-end { text-align: center; color: #5d5d6b; margin-top: 14px; letter-spacing: 4px; font-size: 0.85rem; }
+
+/* ---------- 오른쪽 답안지 ---------- */
+.sheet {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+}
+.sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.sheet-head h2 { margin: 0; }
+.sheet-timer {
+  font-variant-numeric: tabular-nums;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 1px;
+}
+.sheet-timer.warn { color: var(--wrong); animation: blink 1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0.35; } }
+
+.sheet-status { font-size: 0.8rem; color: var(--wrong); margin-bottom: 12px; }
+.sheet-status.done { color: var(--correct); }
+
+.sheet-omr {
+  display: grid;
+  gap: 4px;
+  padding: 10px;
+  background: #000;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+.omr-row { display: grid; grid-template-columns: 30px repeat(4, 1fr); gap: 4px; align-items: center; }
+.omr-num {
+  background: transparent;
+  color: var(--muted);
+  border: none;
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+  text-align: left;
+}
+.omr-num:hover { color: #fff; }
+.omr-bubble {
+  height: 24px;
+  background: transparent;
+  color: #5d5d6b;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.omr-bubble:hover:not(:disabled) { border-color: var(--accent); color: var(--text); }
+.omr-bubble:disabled { cursor: default; }
+.omr-bubble.filled { background: var(--accent); border-color: var(--accent); color: #000; font-weight: 700; }
+.omr-row.ok .omr-num { color: var(--correct); }
+.omr-row.x .omr-num { color: var(--wrong); }
+.omr-row.ok .omr-num::after { content: " O"; }
+.omr-row.x .omr-num::after { content: " X"; }
+
+.sheet-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.sheet-btn {
+  padding: 8px 10px;
+  background: #000;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.86rem;
+  cursor: pointer;
+  transition: border-color 0.2s, opacity 0.2s;
+}
+.sheet-btn:hover:not(:disabled) { border-color: var(--accent); }
+.sheet-btn:disabled { opacity: 0.4; cursor: default; }
+.sheet-btn.primary { grid-column: 1 / -1; background: #1a2440; border-color: #2c3a5c; font-weight: 700; }
+.sheet-note { margin-top: 12px; font-size: 0.74rem; color: #5d5d6b; line-height: 1.6; }
+
+/* ---------- 제출 확인 ---------- */
+.exam-confirm {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(3px);
+}
+.exam-confirm[hidden] { display: none; }
+.exam-confirm-box {
+  width: min(360px, calc(100% - 40px));
+  padding: 22px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  text-align: center;
+}
+.exam-confirm-actions { display: flex; gap: 8px; margin-top: 16px; }
+.exam-confirm-actions .sheet-btn { flex: 1; }
+.exam-confirm-actions .primary { grid-column: auto; }
+
+/* ---------- 좁은 화면 ---------- */
+@media (max-width: 860px) {
+  .exam-layout { grid-template-columns: 1fr; }
+  .sheet { order: -1; }
+}
+@media (max-width: 640px) {
+  .paper { padding: 24px 18px 20px; }
+  .paper-questions { columns: 1; }
+  .paper-stamp { width: 96px; height: 96px; right: -4px; top: -10px; }
+  .paper-stamp strong { font-size: 1.7rem; }
+  .paper-stamp .meta { display: none; }
+}
+
+/* ---------- 인쇄: 흰 종이에 검은 글씨 ---------- */
+@media print {
+  body { background: #fff; color: #000; }
+  body::before, header, .hero, .breadcrumb, .exam-tabs, footer,
+  .sheet-actions, .sheet-note, .exam-confirm { display: none !important; }
+  .layout.exam-layout { display: block; margin: 0; max-width: none; padding: 0; }
+  .paper { background: #fff; border: none; box-shadow: none; padding: 0; }
+  .paper-head { border-bottom-color: #000; }
+  .paper-year, .paper-guide, .paper-end, .pq-opt .mark, .pq-note { color: #333; }
+  .paper-field, .paper-field span { border-color: #000; background: #fff; color: #000; }
+  .paper-field input { color: #000; }
+  .paper-questions { column-rule-color: #000; }
+  .pq-num { color: #000; }
+  .pq-opt { color: #000; }
+  .pq-opt.selected { background: #fff; border-color: #000; }
+  .pq-note { background: #fff; }
+  .paper-stamp { background: #fff; }
+  .sheet { break-before: page; background: #fff; border-color: #000; color: #000; }
+  .sheet-omr { background: #fff; border-color: #000; }
+  .omr-bubble { border-color: #000; color: #000; }
+  .omr-bubble.filled { background: #000; color: #fff; }
+}

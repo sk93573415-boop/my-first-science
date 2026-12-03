@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>태양계 3D · COSMOS</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/solar3d.css">
+  <link rel="stylesheet" href="css/cbt.css">
+  <!-- Three.js 불러올 주소 (설정값, 코드 아님) -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <a class="logo" href="index.html">COS<span>MOS</span></a>
+    <nav>
+      <a href="solar.html">태양계</a>
+      <a href="solar3d.html" class="active">태양계 3D</a>
+      <a href="exam.html">시험지</a>
+      <a href="index.html#stars">별과 은하</a>
+      <a href="index.html#universe">우주의 탄생</a>
+      <a href="index.html#explore">우주 탐사</a>
+    </nav>
+  </header>
+
+  <section class="hero compact">
+    <h1>태양계 3D</h1>
+    <p>드래그로 돌려 보고, 행성을 눌러 가까이 다가가 보세요</p>
+  </section>
+
+  <div class="layout no-sidebar wide">
+    <main>
+      <div class="breadcrumb"><a href="index.html">홈</a> › 태양계 3D</div>
+
+      <div class="space-wrap">
+      <div class="space-stage" id="space-stage">
+        <canvas id="space-canvas" aria-label="태양계 3D 화면"></canvas>
+
+        <!-- 행성 이름표 (3D 위치를 따라 움직임) -->
+        <div class="space-labels" id="space-labels"></div>
+
+        <!-- 왼쪽 위: 고른 천체 정보 -->
+        <div class="space-info" id="space-info" hidden>
+          <button type="button" class="space-info-close" id="space-info-close" aria-label="전체 보기로">×</button>
+          <div class="order" id="info-order"></div>
+          <h3 id="info-name"></h3>
+          <p class="desc" id="info-desc"></p>
+          <ul class="space-facts" id="info-facts"></ul>
+        </div>
+
+        <!-- 오른쪽 위: 조작 패널 -->
+        <div class="space-controls">
+          <div class="space-time" id="space-time">지구 기준 +0.0년</div>
+          <div class="space-row">
+            <button type="button" class="space-btn" id="btn-pause">⏸ 일시정지</button>
+            <button type="button" class="space-btn" id="btn-home">전체 보기</button>
+          </div>
+          <label class="space-speed">
+            <span>속도</span>
+            <input type="range" id="speed" min="0" max="5" step="1" value="2">
+            <output id="speed-out">1x</output>
+          </label>
+          <div class="space-row">
+            <button type="button" class="space-btn toggle" id="btn-orbits" aria-pressed="true">궤도선</button>
+            <button type="button" class="space-btn toggle" id="btn-labels" aria-pressed="true">이름표</button>
+          </div>
+        </div>
+
+        <!-- 아래: 천체 바로가기 -->
+        <div class="planet-bar" id="planet-bar"></div>
+
+        <!-- 불러오는 중 / 오류 -->
+        <div class="space-loading" id="space-loading">
+          <div class="spinner"></div>
+          <div class="text">우주를 불러오는 중…</div>
+        </div>
+      </div>
+
+      <!-- 오른쪽 사이드바: CBT 모의고사 검사창 (수성 클릭 시 열림) -->
+      <aside class="cbt" id="cbt" hidden aria-label="CBT 모의고사">
+        <div class="cbt-head">
+          <div class="cbt-head-text">
+            <div class="cbt-kicker">CBT 모의고사</div>
+            <h2 id="cbt-title">모의고사</h2>
+          </div>
+          <div class="cbt-timer" id="cbt-timer" title="남은 시간">00:00</div>
+          <button type="button" class="cbt-close" id="cbt-close" aria-label="검사창 닫기">×</button>
+        </div>
+
+        <div class="cbt-tools">
+          <div class="cbt-font" role="group" aria-label="글자 크기">
+            <span>글자</span>
+            <button type="button" data-font="1" class="on">가</button>
+            <button type="button" data-font="1.12">가</button>
+            <button type="button" data-font="1.25">가</button>
+          </div>
+          <div class="cbt-left" id="cbt-left">안 푼 문제 0개</div>
+        </div>
+
+        <!-- 시험 화면 -->
+        <div class="cbt-body" id="cbt-exam">
+          <div class="cbt-question">
+            <div class="cbt-q-num" id="cbt-q-num">문제 1</div>
+            <p class="cbt-q" id="cbt-q"></p>
+            <div class="cbt-opts" id="cbt-opts"></div>
+          </div>
+          <div class="cbt-nav">
+            <button type="button" class="cbt-btn" id="cbt-prev">◀ 이전</button>
+            <span id="cbt-pos">1 / 1</span>
+            <button type="button" class="cbt-btn" id="cbt-next">다음 ▶</button>
+          </div>
+          <div class="cbt-omr">
+            <div class="cbt-omr-title">답안 표기란</div>
+            <div class="cbt-omr-grid" id="cbt-omr"></div>
+          </div>
+          <button type="button" class="cbt-submit" id="cbt-submit">답안 제출</button>
+        </div>
+
+        <!-- 결과 화면 (제출 후) -->
+        <div class="cbt-body" id="cbt-result" hidden></div>
+
+        <!-- 제출 확인 -->
+        <div class="cbt-confirm" id="cbt-confirm" hidden>
+          <div class="cbt-confirm-box" role="alertdialog" aria-modal="true" aria-labelledby="cbt-confirm-text">
+            <p id="cbt-confirm-text"></p>
+            <div class="cbt-confirm-actions">
+              <button type="button" class="cbt-btn" id="cbt-confirm-no">계속 풀기</button>
+              <button type="button" class="cbt-btn primary" id="cbt-confirm-yes">제출</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+      </div>
+
+      <p class="space-hint">드래그: 회전 · 휠: 확대/축소 · 오른쪽 드래그: 이동 · 행성 클릭: 가까이 보기 · <strong>수성 클릭: CBT 모의고사</strong> · Esc: 전체 보기</p>
+      <p class="space-note">※ 한눈에 보이도록 행성 크기와 거리는 실제 비율보다 줄였습니다. 공전 주기, 자전 방향, 자전축 기울기, 궤도 기울기는 실제 값을 바탕으로 했습니다. 속도 1x에서 지구는 20초에 태양을 한 바퀴 돕니다.</p>
+    </main>
+  </div>
+
+  <footer>&copy; 2026 COSMOS · 우주과학 홈페이지</footer>
+
+  <script src="js/quiz.js"></script>
+  <script src="js/data/solar-quiz.js"></script>
+  <script src="js/data/planets3d.js"></script>
+  <script src="js/sfx.js"></script>
+  <script src="js/cbt.js"></script>
+  <script src="js/solar3d.js"></script>
+</body>
+</html>

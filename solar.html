@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>태양계 · COSMOS</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/solar.css">
+  <link rel="stylesheet" href="css/modal.css">
+  <link rel="stylesheet" href="css/quiz-slide.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="index.html">COS<span>MOS</span></a>
+    <nav>
+      <a href="solar.html" class="active">태양계</a>
+      <a href="solar3d.html">태양계 3D</a>
+      <a href="exam.html">시험지</a>
+      <a href="index.html#stars">별과 은하</a>
+      <a href="index.html#universe">우주의 탄생</a>
+      <a href="index.html#explore">우주 탐사</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>태양계</h1>
+    <p>하나의 별과 여덟 개의 행성이 이루는 우리의 우주 동네</p>
+  </section>
+
+  <div class="layout no-sidebar">
+    <main>
+      <div class="breadcrumb"><a href="index.html">홈</a> › 태양계</div>
+
+      <section id="sun">
+        <h2>태양</h2>
+        <div class="grid-1">
+        <div class="sun-box">
+          <div class="sun-orb"></div>
+          <p>
+            태양은 태양계 중심에 있는 별로, 태양계 전체 질량의 약 99.8%를 차지합니다.
+            중심에서 수소가 헬륨으로 바뀌는 핵융합이 일어나며, 이때 나온 에너지가 빛과 열이 되어 지구까지 옵니다.
+            태양계는 약 46억 년 전에 만들어졌습니다.
+          </p>
+        </div>
+        </div>
+      </section>
+
+      <div class="planet-tabs" role="tablist" aria-label="행성 종류">
+        <button type="button" role="tab" data-target="terrestrial" aria-selected="true">🌍 지구형 행성</button>
+        <button type="button" role="tab" data-target="jovian" aria-selected="false">🪐 목성형 행성</button>
+      </div>
+
+      <section id="terrestrial" class="tab-panel" role="tabpanel">
+        <h2>지구형 행성</h2>
+        <p class="group-note">태양에 가까운 네 행성입니다. 단단한 암석 표면이 있고, 크기가 작고 밀도가 높습니다.</p>
+        <div class="grid-2">
+          <div class="planet clickable" data-modal="quiz-modal" data-quiz="solar" data-quiz-title="태양계 문제" data-sfx="warp" role="button" tabindex="0" aria-label="수성 - 태양계 문제 풀기">
+            <div class="head">
+              <div class="orb mercury"></div>
+              <div><div class="order">1번째 행성</div><h3>수성</h3></div>
+            </div>
+            <p>태양에 가장 가깝고 가장 작은 행성입니다. 대기가 거의 없어 낮과 밤의 온도 차가 매우 큽니다.</p>
+            <ul class="facts">
+              <li><span>지름 (지구=1)</span><span>0.38</span></li>
+              <li><span>공전 주기</span><span>88일</span></li>
+              <li><span>위성</span><span>없음</span></li>
+            </ul>
+            <div class="hint">클릭해서 태양계 문제 풀기 →</div>
+          </div>
+
+          <div class="planet clickable" data-modal="quiz-modal" data-quiz="venus" data-quiz-title="금성 문제" role="button" tabindex="0" aria-label="금성 - 금성 문제 풀기">
+            <div class="head">
+              <div class="orb venus"></div>
+              <div><div class="order">2번째 행성</div><h3>금성</h3></div>
+            </div>
+            <p>두꺼운 이산화탄소 대기의 온실 효과로 태양계에서 가장 뜨거운 행성입니다. 다른 행성과 반대 방향으로 자전합니다.</p>
+            <ul class="facts">
+              <li><span>지름 (지구=1)</span><span>0.95</span></li>
+              <li><span>공전 주기</span><span>225일</span></li>
+              <li><span>위성</span><span>없음</span></li>
+            </ul>
+            <div class="hint">클릭해서 금성 문제 풀기 →</div>
+          </div>
+
+          <div class="planet">
+            <div class="head">
+              <div class="orb earth"></div>
+              <div><div class="order">3번째 행성</div><h3>지구</h3></div>
+            </div>
+            <p>표면에 액체 상태의 물이 있고, 지금까지 생명체가 확인된 유일한 행성입니다.</p>
+            <ul class="facts">
+              <li><span>지름 (지구=1)</span><span>1</span></li>
+              <li><span>공전 주기</span><span>365일</span></li>
+              <li><span>위성</span><span>1개 (달)</span></li>
+            </ul>
+          </div>
+
+          <div class="planet">
+            <div class="head">
+              <div class="orb mars"></div>
+              <div><div class="order">4번째 행성</div><h3>화성</h3></div>
+            </div>
+            <p>표면의 산화철 때문에 붉게 보입니다. 태양계에서 가장 높은 화산인 올림푸스 산이 있습니다.</p>
+            <ul class="facts">
+              <li><span>지름 (지구=1)</span><span>0.53</span></li>
+              <li><span>공전 주기</span><span>687일</span></li>
+              <li><span>위성</span><span>2개</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="jovian" class="tab-panel" role="tabpanel">
+        <h2>목성형 행성</h2>
+        <p class="group-note">바깥쪽 네 행성입니다. 단단한 표면 없이 기체와 얼음으로 이루어져 있고, 크기가 크고 고리가 있습니다.</p>
+        <div class="grid-2">
+          <div class="planet">
+            <div class="head">
+              <div class="orb jupiter"></div>
+              <div><div class="order">5번째 행성</div><h3>목성</h3></div>
+            </div>
+            <p>태양계에서 가장 큰 행성입니다. 거대한 폭풍인 대적점이 수백 년째 이어지고 있습니다.</p>
+            <ul class="facts">
+              <li><span>지름 (지구=1)</span><span>11.2</span></li>
+              <li><span>공전 주기</span><span>약 12년</span></li>
+              <li><span>위성</span><span>매우 많음</span></li>
+            </ul>
+          </div>
+
+          <div class="planet">
+            <div class="head">
+              <div class="orb saturn"></div>
+              <div><div class="order">6번째 행성</div><h3>토성</h3></div>
+            </div>
+            <p>얼음과 암석 조각으로 된 아름다운 고리가 있습니다. 평균 밀도가 물보다 낮습니다.</p>
+            <ul class="facts">
+              <li><span>지름 (지구=1)</span><span>9.4</span></li>
+              <li><span>공전 주기</span><span>약 29년</span></li>
+              <li><span>위성</span><span>매우 많음</span></li>
+            </ul>
+          </div>
+
+          <div class="planet">
+            <div class="head">
+              <div class="orb uranus"></div>
+              <div><div class="order">7번째 행성</div><h3>천왕성</h3></div>
+            </div>
+            <p>자전축이 약 98° 기울어져 옆으로 누운 채 공전합니다. 메테인 때문에 청록색으로 보입니다.</p>
+            <ul class="facts">
+              <li><span>지름 (지구=1)</span><span>4.0</span></li>
+              <li><span>공전 주기</span><span>약 84년</span></li>
+              <li><span>위성</span><span>여러 개</span></li>
+            </ul>
+          </div>
+
+          <div class="planet">
+            <div class="head">
+              <div class="orb neptune"></div>
+              <div><div class="order">8번째 행성</div><h3>해왕성</h3></div>
+            </div>
+            <p>태양에서 가장 먼 행성입니다. 태양계에서 가장 강한 바람이 붑니다.</p>
+            <ul class="facts">
+              <li><span>지름 (지구=1)</span><span>3.9</span></li>
+              <li><span>공전 주기</span><span>약 165년</span></li>
+              <li><span>위성</span><span>여러 개</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="dwarf">
+        <h2>왜행성과 작은 천체</h2>
+        <div class="grid-2">
+          <div class="topic">
+            <div class="icon">🌑</div>
+            <h3>왜행성</h3>
+            <p>명왕성은 2006년 국제천문연맹의 정의에 따라 행성에서 왜행성으로 분류가 바뀌었습니다.</p>
+          </div>
+          <div class="topic">
+            <div class="icon">☄️</div>
+            <h3>소행성과 혜성</h3>
+            <p>화성과 목성 사이에는 소행성대가 있고, 혜성은 태양에 가까워지면 긴 꼬리가 생깁니다.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>&copy; 2026 COSMOS · 우주과학 홈페이지</footer>
+
+  <!-- 태양계 문제 팝업 -->
+  <div class="modal" id="quiz-modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="quiz-modal-title">
+      <div class="modal-head">
+        <h2 id="quiz-modal-title"><span id="quiz-title">태양계 문제</span> <span class="score" id="score">0 / 0</span></h2>
+        <button type="button" class="modal-close" data-close aria-label="닫기">×</button>
+      </div>
+      <div class="modal-body">
+        <div id="quiz-list" data-mode="slide"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/quiz.js"></script>
+  <script src="js/data/solar-quiz.js"></script>
+  <script src="js/data/venus-quiz.js"></script>
+  <script src="js/tabs.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/sfx.js"></script>
+</body>
+</html>

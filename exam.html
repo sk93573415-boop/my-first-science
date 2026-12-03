@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>시험지 · COSMOS</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/exam.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="index.html">COS<span>MOS</span></a>
+    <nav>
+      <a href="solar.html">태양계</a>
+      <a href="solar3d.html">태양계 3D</a>
+      <a href="exam.html" class="active">시험지</a>
+      <a href="index.html#stars">별과 은하</a>
+      <a href="index.html#universe">우주의 탄생</a>
+      <a href="index.html#explore">우주 탐사</a>
+    </nav>
+  </header>
+
+  <section class="hero compact">
+    <h1>시험지</h1>
+    <p>영역을 고르고 한 장의 시험지로 풀어 보세요. 오른쪽 답안지에서 시간과 표기 상황을 확인할 수 있어요.</p>
+  </section>
+
+  <div class="layout exam-layout">
+    <main>
+      <div class="breadcrumb"><a href="index.html">홈</a> › 시험지</div>
+
+      <!-- 영역 고르기: 버튼은 exam.js가 문제 묶음으로 만듭니다 -->
+      <div class="exam-tabs" id="exam-tabs" role="tablist" aria-label="시험 영역"></div>
+
+      <!-- 시험지 -->
+      <article class="paper" id="paper">
+        <div class="paper-head">
+          <div class="paper-year">2026학년도 COSMOS 우주과학 모의평가</div>
+          <h2 class="paper-title"><span id="paper-subject">태양계</span> 영역</h2>
+          <div class="paper-meta">
+            <div class="paper-field"><span>성명</span><input type="text" id="exam-name" maxlength="10" autocomplete="off"></div>
+            <div class="paper-field"><span>문항 수</span><b id="paper-count">0</b></div>
+            <div class="paper-field"><span>시간</span><b id="paper-time">0분</b></div>
+          </div>
+          <div class="paper-stamp" id="paper-stamp" hidden></div>
+        </div>
+
+        <p class="paper-guide">※ 각 문항의 답을 하나만 고르세요. 문항을 누르거나 오른쪽 답안지에 표기해도 됩니다.</p>
+
+        <ol class="paper-questions" id="paper-questions"></ol>
+
+        <div class="paper-end">— 끝 —</div>
+      </article>
+    </main>
+
+    <!-- 오른쪽: 답안지 -->
+    <aside class="sheet" id="sheet">
+      <div class="sheet-head">
+        <h2>답안지</h2>
+        <div class="sheet-timer" id="sheet-timer" aria-label="남은 시간">00:00</div>
+      </div>
+      <div class="sheet-status" id="sheet-status">안 푼 문제 0개</div>
+      <div class="sheet-omr" id="sheet-omr"></div>
+      <div class="sheet-actions">
+        <button type="button" class="sheet-btn primary" id="sheet-submit">답안 제출</button>
+        <button type="button" class="sheet-btn" id="sheet-reset">처음부터</button>
+        <button type="button" class="sheet-btn" id="sheet-print">인쇄</button>
+      </div>
+      <p class="sheet-note">제한 시간: 문제당 1분 · 0초가 되면 자동 제출<br>합격 기준: 60점</p>
+    </aside>
+  </div>
+
+  <!-- 제출 확인 -->
+  <div class="exam-confirm" id="exam-confirm" hidden>
+    <div class="exam-confirm-box" role="dialog" aria-modal="true" aria-labelledby="exam-confirm-text">
+      <p id="exam-confirm-text"></p>
+      <div class="exam-confirm-actions">
+        <button type="button" class="sheet-btn" id="exam-confirm-no">계속 풀기</button>
+        <button type="button" class="sheet-btn primary" id="exam-confirm-yes">제출</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>&copy; 2026 COSMOS · 우주과학 홈페이지</footer>
+  <script src="js/quiz.js"></script>
+  <script src="js/data/home-quiz.js"></script>
+  <script src="js/data/solar-quiz.js"></script>
+  <script src="js/data/venus-quiz.js"></script>
+  <script src="js/exam.js"></script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+/* =========================================
+   COSMOS · 슬라이드형 문제 (팝업 안)
+   한 번에 한 문제씩 보여 주고, 아래 버튼으로 넘깁니다.
+   문제 카드(.quiz) 기본 디자인은 style.css를 그대로 씁니다.
+   ========================================= */
+
+/* 문제 한 장이 들어가는 자리 */
+.slide-stage {
+  min-height: 300px;
+  overflow: hidden;
+}
+.slide-stage .quiz { margin-bottom: 0; }
+.slide-stage .quiz .q { font-size: 1.02rem; }
+.slide-stage .quiz button { padding: 10px 14px; font-size: 0.92rem; }
+
+/* 넘길 때 옆에서 미끄러져 들어오기 */
+.slide-in-next { animation: slideInNext 0.25s ease; }
+.slide-in-prev { animation: slideInPrev 0.25s ease; }
+@keyframes slideInNext { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+@keyframes slideInPrev { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
+
+/* ---------- 아래 이동 막대 ---------- */
+.slide-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 12px 0 6px;
+  border-top: 1px solid var(--line);
+}
+
+.slide-btn {
+  min-width: 96px;
+  padding: 9px 16px;
+  background: #000;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, opacity 0.2s;
+}
+.slide-btn:hover:not(:disabled) { border-color: var(--accent); }
+.slide-btn:disabled { opacity: 0.35; cursor: default; }
+.slide-btn[hidden] { visibility: hidden; display: inline-block; }
+
+/* "다음"이 켜지면 강조색으로 눈에 띄게 */
+.slide-btn.next:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* 가운데 진행 표시 */
+.slide-progress {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.slide-dots { display: flex; gap: 6px; }
+.slide-dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--line);
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+.slide-dot.correct { background: var(--correct); }
+.slide-dot.wrong { background: var(--wrong); }
+.slide-dot.current { transform: scale(1.4); box-shadow: 0 0 0 2px var(--accent); }
+.slide-count { font-size: 0.8rem; color: var(--muted); }
+
+/* ---------- 결과 화면 ---------- */
+.quiz-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  text-align: center;
+}
+.result-score {
+  font-size: 1.4rem;
+  color: var(--muted);
+  margin: 8px 0 6px;
+}
+.result-score strong {
+  font-size: 3rem;
+  color: var(--accent);
+  margin-right: 4px;
+}
+.result-msg { color: var(--text); margin-bottom: 20px; }
+
+/* ---------- 오답풀이 (결과 화면 아래) ---------- */
+.review {
+  width: 100%;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--line);
+  text-align: left;
+}
+.review-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.review-item[hidden] { display: none; }
+
+/* 오답이 2개 이상일 때 ‹ 1 / 2 › */
+.review-pager {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.quiz .review-pager button {
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+/* 결과 화면: 점수를 한 줄로 줄여 오답풀이까지 한 화면에 */
+.quiz-result {
+  min-height: 0;
+  align-items: stretch;
+  text-align: left;
+}
+.result-top {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.quiz-result .result-score { margin: 0; white-space: nowrap; }
+.quiz-result .result-score strong { font-size: 2.4rem; }
+.quiz-result .result-msg { margin: 0; font-size: 0.92rem; }
+.quiz-result .review { margin-top: 14px; padding-top: 12px; }
+
+/* 결과 화면에서 "다음" 자리 버튼 = 다시 풀기 */
+.slide-btn.next.retry { border-color: var(--accent); color: var(--accent); }
+
+.review-item {
+  background: #000;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--wrong);
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 0.88rem;
+}
+.review-q {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+}
+.review-num { color: var(--accent); flex-shrink: 0; }
+
+.review-row {
+  display: flex;
+  gap: 10px;
+  padding: 2px 0;
+}
+.review-row .label {
+  width: 84px;
+  flex-shrink: 0;
+  color: var(--muted);
+}
+.review-row.mine .val { color: var(--wrong); text-decoration: line-through; }
+.review-row.answer .val { color: var(--correct); font-weight: 700; }
+
+.review-why,
+.review-explain {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.review-why .label,
+.review-explain .label {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+.review-why .label { color: var(--wrong); }
+.review-why p { color: var(--text); }
+.review-explain p { color: var(--muted); }

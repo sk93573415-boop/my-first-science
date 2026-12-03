@@ -1,0 +1,277 @@
+/* =========================================
+   태양계 3D 페이지(solar3d.html) 전용 스타일
+   공통 스타일은 style.css에 있습니다. 이 파일은 그 다음에 불러옵니다.
+   ========================================= */
+
+/* 히어로를 낮게 해서 3D 화면을 크게 */
+.hero.compact { padding: 44px 20px 36px; }
+.hero.compact h1 { font-size: 2.1rem; margin-bottom: 6px; }
+
+/* 3D 화면은 넓게 */
+.layout.no-sidebar.wide { max-width: 1280px; margin-top: 28px; }
+
+/* ---------- 3D 무대 + 오른쪽 사이드바(CBT) ---------- */
+.space-wrap {
+  display: flex;
+  gap: 12px;
+  height: clamp(520px, 78vh, 860px);
+}
+.space-stage {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 0 80px rgba(138, 180, 255, 0.06);
+  user-select: none;
+}
+#space-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+#space-canvas:active { cursor: grabbing; }
+#space-canvas.hovering { cursor: pointer; }
+
+/* ---------- 이름표 ---------- */
+.space-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.space-labels.off { display: none; }
+.label3d {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 2px 8px;
+  background: rgba(0, 0, 0, 0.45);
+  color: var(--muted);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: color 0.2s, border-color 0.2s;
+  will-change: transform;
+}
+.label3d:hover,
+.label3d.active { color: #fff; border-color: var(--accent); }
+.label3d[hidden] { display: none; }
+
+/* ---------- 공통: 반투명 패널 ---------- */
+.space-info,
+.space-controls,
+.planet-bar {
+  position: absolute;
+  background: rgba(8, 8, 14, 0.72);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+/* ---------- 왼쪽 위: 천체 정보 ---------- */
+.space-info {
+  top: 16px;
+  left: 16px;
+  width: 280px;
+  padding: 18px 18px 14px;
+  animation: panelIn 0.3s ease;
+}
+.space-info[hidden] { display: none; }
+.space-info .order {
+  font-size: 0.75rem;
+  color: var(--accent);
+  letter-spacing: 1px;
+}
+.space-info h3 { font-size: 1.3rem; margin-bottom: 6px; }
+.space-info .desc { color: var(--muted); font-size: 0.86rem; margin-bottom: 10px; }
+.space-info-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 28px;
+  height: 28px;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 1.05rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+.space-info-close:hover { color: #fff; border-color: var(--accent); }
+
+.space-facts {
+  list-style: none;
+  border-top: 1px dashed var(--line);
+  padding-top: 8px;
+  font-size: 0.82rem;
+}
+.space-facts li { display: flex; justify-content: space-between; padding: 2px 0; }
+.space-facts li span:first-child { color: var(--muted); }
+
+@keyframes panelIn {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- 오른쪽 위: 조작 패널 ---------- */
+.space-controls {
+  top: 16px;
+  right: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  width: 220px;
+}
+.space-time {
+  font-size: 0.78rem;
+  color: var(--accent);
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+.space-row { display: flex; gap: 6px; }
+.space-btn {
+  flex: 1;
+  padding: 7px 8px;
+  background: #000;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+.space-btn:hover { border-color: var(--accent); }
+.space-btn.toggle[aria-pressed="false"] { color: var(--muted); }
+.space-btn.toggle[aria-pressed="true"] { border-color: #2c3a5c; }
+
+.space-speed {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.space-speed span { white-space: nowrap; }
+.space-speed input { flex: 1; min-width: 0; accent-color: var(--accent); }
+.space-speed output { width: 34px; text-align: right; color: var(--text); }
+
+/* ---------- 아래: 천체 바로가기 ---------- */
+.planet-bar {
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 2px;
+  padding: 5px;
+  max-width: calc(100% - 32px);
+  overflow-x: auto;
+}
+.planet-bar button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  background: transparent;
+  color: var(--muted);
+  border: none;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.82rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s;
+}
+.planet-bar button:hover { color: #fff; }
+.planet-bar button.active {
+  color: #fff;
+  background: #1a1a2e;
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+.planet-bar .cbt-tag {
+  font-size: 0.62rem;
+  letter-spacing: 1px;
+  padding: 0 5px;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  color: var(--accent);
+}
+.planet-bar .dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+/* ---------- 불러오는 중 / 오류 ---------- */
+.space-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: #000;
+  color: var(--muted);
+  font-size: 0.92rem;
+  text-align: center;
+  padding: 20px;
+  transition: opacity 0.8s ease;
+}
+.space-loading.done { opacity: 0; pointer-events: none; }
+.space-loading.error .spinner { display: none; }
+.space-loading.error .text { color: var(--wrong); }
+.spinner {
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--line);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- 아래 안내문 ---------- */
+.space-hint {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.space-note {
+  margin-top: 6px;
+  text-align: center;
+  font-size: 0.78rem;
+  color: #5d5d6b;
+}
+
+/* ---------- 좁은 화면 ---------- */
+@media (max-width: 900px) {
+  /* 사이드바는 3D 화면 아래로 */
+  .space-wrap { flex-direction: column; height: auto; }
+  .space-stage { height: clamp(420px, 70vh, 700px); flex: none; }
+}
+@media (max-width: 760px) {
+  .space-info {
+    top: auto;
+    bottom: 70px;
+    left: 10px;
+    right: 10px;
+    width: auto;
+  }
+  .space-controls { top: 10px; right: 10px; width: 180px; padding: 10px; }
+  .hero.compact h1 { font-size: 1.7rem; }
+}
